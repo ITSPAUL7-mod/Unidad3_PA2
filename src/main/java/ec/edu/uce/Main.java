@@ -24,18 +24,21 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
-            System.out.println("Conexión a la base de datos POSTGRES!");
+
+            String nombreHilo = Thread.currentThread().getName();
+            System.out.println("nombre del hilo MAIN:" + nombreHilo);
+            System.out.println("ID: "+ Thread.currentThread().threadId());
 
             Factura f1 = new Factura();
-            f1.setFecha(LocalDate.of(2016, 10, 1));
-            f1.setNumero("0001-0087");
-            f1.setRuc("17239874568786");
+            f1.setFecha(LocalDate.now());
+            f1.setNumero("0001-9998");
+            f1.setRuc("1727555");
 
-            //fs.guardar(f1);
+            fs.guardar(f1);
 
 
-            Factura f = fs.buscarPorId(1);
-            System.out.println(f);
+            //Factura f = fs.buscarPorId(3);
+            //System.out.println(f);
 
             return 0;
         }
