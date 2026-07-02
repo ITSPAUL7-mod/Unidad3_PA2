@@ -2,7 +2,7 @@ package ec.edu.uce;
 
 import java.time.LocalDate;
 
-import ec.edu.uce.application.service.FacturaService;
+import ec.edu.uce.application.service.FacturaServiceParalelo;
 import ec.edu.uce.domain.model.Factura;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -19,7 +19,7 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaService fs;
+        private FacturaServiceParalelo fsp;
 
         @Override
         public int run(String... args) throws Exception {
@@ -31,14 +31,9 @@ public class Main {
 
             Factura f1 = new Factura();
             f1.setFecha(LocalDate.now());
-            f1.setNumero("0001-9998");
+            f1.setNumero("0001-6767");
             f1.setRuc("1727555");
-
-            fs.guardar(f1);
-
-
-            //Factura f = fs.buscarPorId(3);
-            //System.out.println(f);
+            fsp.guardar(f1);
 
             return 0;
         }

@@ -14,7 +14,6 @@ import jakarta.persistence.Table;
 @Table(name = "factura")
 @Entity
 //delegar cierta gestion de codigo
-//
 public class Factura extends PanacheEntityBase{
 
     @Id
