@@ -11,6 +11,6 @@ import jakarta.interceptor.InterceptorBinding;
 @InterceptorBinding
 
 @Target({ElementType.TYPE, ElementType.METHOD})
-public @interface MedirTiempo {
+public @interface Auditar {
 
 }

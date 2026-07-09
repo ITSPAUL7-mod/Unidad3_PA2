@@ -14,22 +14,22 @@ public class EstudianteService {
     @Inject
 
     private EstudianteRepository estudianteRepository;
-    @MedirTiempo
+    @Archivo
     public void guardar(Estudiante estudiante){
         this.estudianteRepository.crear(estudiante);
 
     }
-    @MedirTiempo
+    @Auditar
     public void eliminar(Integer id){
         this.estudianteRepository.eliminar(id);;
 
     }
-    @MedirTiempo
+    @Auditar
     public Estudiante buscarPorId(Integer id){
         return this.estudianteRepository.seleccionarPorId(id);
 
     }
-    @MedirTiempo
+    @Auditar
     public void actualizar(Estudiante estudiante){
         this.estudianteRepository.actualizar(estudiante);
 
