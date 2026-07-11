@@ -1,7 +1,7 @@
 package ec.edu.uce.application.service;
 
 import java.time.LocalDateTime;
-import java.util.Arrays;
+import java.util.Collection;
 
 import ec.edu.uce.application.AuditoriaService;
 import ec.edu.uce.domain.model.Auditoria;
@@ -29,28 +29,49 @@ public class AuditarInterceptor {
         } finally {
 
             long fin = System.currentTimeMillis();
+            long tiempo = fin - inicio;
 
             String nombreMetodo = context.getMethod().getDeclaringClass().getSimpleName()
                     + "." + context.getMethod().getName();
 
-            String argumentos = Arrays.toString(context.getParameters());
+            System.out.println("========== AUDITORÍA ==========");
+            System.out.println("Método: " + nombreMetodo);
 
-            long tiempo = fin - inicio;
+            Object[] parametros = context.getParameters();
 
-            // Mensaje en consola
-            System.out.println("Iniciando Auditoria...");
-            System.out.println("Método de la Auditoria: " + nombreMetodo);
-            System.out.println("Argumentos: " + argumentos.toString());
-            System.out.println("Tiempo de ejecución: " + tiempo + " ms");
-            System.out.println("Finalizando Auditoria...");
+            for (Object parametro : parametros) {
 
-            Auditoria auditoria = new Auditoria();
-            auditoria.setNombreMetodo(nombreMetodo);
-            auditoria.setArgumentos(argumentos);
-            auditoria.setFechaHoraEjecucion(LocalDateTime.now());
-            auditoria.setTiempoEjecucionMs(tiempo);
+                if (parametro instanceof Collection<?>) {
 
-            auditoriaService.guardar(auditoria);
+                    for (Object elemento : (Collection<?>) parametro) {
+
+                        System.out.println("Argumento: " + elemento);
+
+                        Auditoria auditoria = new Auditoria();
+                        auditoria.setNombreMetodo(nombreMetodo);
+                        auditoria.setArgumentos(elemento.toString());
+                        auditoria.setFechaHoraEjecucion(LocalDateTime.now());
+                        auditoria.setTiempoEjecucionMs(tiempo);
+
+                        auditoriaService.guardar(auditoria);
+                    }
+
+                } else {
+
+                    System.out.println("Argumento: " + parametro);
+
+                    Auditoria auditoria = new Auditoria();
+                    auditoria.setNombreMetodo(nombreMetodo);
+                    auditoria.setArgumentos(parametro != null ? parametro.toString() : "null");
+                    auditoria.setFechaHoraEjecucion(LocalDateTime.now());
+                    auditoria.setTiempoEjecucionMs(tiempo);
+
+                    auditoriaService.guardar(auditoria);
+                }
+            }
+
+            System.out.println("Tiempo de ejecución: " + tiempo + " s");
+            System.out.println("================================");
         }
     }
 }

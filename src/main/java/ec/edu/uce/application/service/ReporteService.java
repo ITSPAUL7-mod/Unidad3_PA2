@@ -17,18 +17,32 @@ public class ReporteService {
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("nombre del hilo REPORTESERVICE:" + nombreHilo);
         System.out.println("ID: " + Thread.currentThread().threadId());
-        Thread.sleep(3000);
 
         reporte.persist();
 
     }
 
     @Auditar
-    public void guardarListadeReporte(List<Reporte> listar) throws InterruptedException{
+    public void guardarListadeReporteParalela(List<Reporte> lista) throws InterruptedException{
         
-        for(Reporte p : listar){
-            this.guardarReporte(p);
+        
+        lista.parallelStream().forEach(rep ->{
+            //Aqui programo toda la logica que quiero que se aplique a cada item de la lista
+            try {
+                this.guardarReporte(rep);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        });
 
+    }
+
+    @Auditar
+    public void guardarListadeReporte(List<Reporte> lista) throws InterruptedException{
+        
+        
+        for(Reporte p: lista){
+            this.guardarReporte(p);
         }
 
     }

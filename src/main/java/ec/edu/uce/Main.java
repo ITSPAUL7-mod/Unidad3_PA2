@@ -36,7 +36,7 @@ public class Main {
         public int run(String... args) throws Exception {
 
             List<Reporte> list = new ArrayList<>();
-            for(int i = 0; i< 10; i++){
+            for(int i = 0; i< 100000; i++){
                 Reporte r1 = new Reporte();
                 r1.setTitulo("Reportar");
                 r1.setFecha(LocalDate.now());
@@ -45,6 +45,7 @@ public class Main {
                 list.add(r1);
             }
             this.rs.guardarListadeReporte(list);
+            //this.rs.guardarListadeReporteParalela(list);
             return 0;
         }
     }
